@@ -94,7 +94,7 @@ Los precios y costos siempre se leen de la base de datos al registrar un pedido;
 Patrón **MVC** en PHP nativo, con un *front controller* (`index.php`) que recibe todas las peticiones, valida el token CSRF y las despacha mediante una tabla de rutas.
 
 ```text
-tarea3_mvc/
+fuego-andino/
 ├── index.php                  # Front controller: sesión, rutas, CSRF y autocarga de clases
 ├── Dockerfile                 # Imagen para deploy (php:8.3-apache)
 ├── config/
@@ -137,8 +137,8 @@ tarea3_mvc/
 **Requisitos:** PHP 8.1 o superior con la extensión `pdo_sqlite` (viene activada por defecto).
 
 ```bash
-git clone https://github.com/ArielGitHuub/Crud-Login.git
-cd Crud-Login
+git clone https://github.com/ArielGitHuub/fuego-andino.git
+cd fuego-andino
 php -S localhost:8000
 ```
 
