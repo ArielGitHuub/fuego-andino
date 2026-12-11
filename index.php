@@ -23,6 +23,8 @@ spl_autoload_register(function ($clase) {
 const RUTAS = [
     'login'          => ['AuthController', 'login'],
     'logout'         => ['AuthController', 'logout'],
+    'registro'       => ['AccountController', 'registro'],
+    'cuenta'         => ['AccountController', 'cuenta'],
     'switch_user'    => ['AuthController', 'quickSwitch'],
     'inicio'         => ['HomeController', 'inicio'],
     'nosotros'       => ['HomeController', 'nosotros'],

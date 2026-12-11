@@ -48,7 +48,7 @@ require 'app/views/partials/site_top.php';
                     <?php if ($isPro): ?>
                         Pagas el precio Pro de cada plato y tu envío es gratis.
                     <?php else: ?>
-                        Hoy pagas precio regular y $2.50 de envío. <a href="index.php?action=switch_user&role=pro">Activar plan Pro (simulado)</a>
+                        Hoy pagas precio regular y $2.50 de envío. <a href="index.php?action=<?= empty($_SESSION['user_id']) ? 'registro' : 'cuenta' ?>"><?= empty($_SESSION['user_id']) ? 'Crea tu cuenta gratis' : 'Activar plan Pro (simulado)' ?></a>
                     <?php endif; ?>
                 </span>
             </div>

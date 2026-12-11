@@ -39,7 +39,7 @@
 
 | Perfil | Qué puede hacer |
 | --- | --- |
-| **Invitado** | Ver la portada, el menú por región y categoría, y la página *Nosotros*. No puede pedir. |
+| **Invitado** | Ver la portada, el menú por región y categoría, la página *Nosotros* y registrarse. No puede pedir. |
 | **Cliente Free** | Todo lo anterior y hacer pedidos (precio regular + $2.50 de envío). |
 | **Cliente Pro** | Pedidos con el descuento propio de cada plato y envío gratis. |
 | **Administrador** | Gestionar el **catálogo de platos** y las **sucursales**, y consultar el **dashboard** con ventas, ganancias, demanda y clientes. |
@@ -127,7 +127,7 @@ tarea3_mvc/
 - **Subida de fotos**: se valida tamaño (≤ 2 MB), tipo real del contenido con `getimagesize()` (no la extensión), dimensiones, y se guarda con nombre aleatorio.
 - **Integridad**: una sucursal o un plato con pedidos no se borra, se desactiva, para no romper el historial.
 
-> ⚠️ **Contraseñas con MD5:** se mantiene únicamente por el requisito de la Tarea 3 de este proyecto. En un sistema real debe usarse `password_hash()` / `password_verify()`.
+> ⚠️ **Contraseñas:** las cuentas nuevas se guardan con `password_hash()`. Solo las cuentas de ejemplo conservan MD5, por el requisito de la Tarea 3.
 > El acceso rápido por rol del login (`?action=switch_user`) es solo para la demostración y debe eliminarse en producción.
 
 ---
@@ -169,6 +169,8 @@ Todas se acceden como `index.php?action=<ruta>`.
 | Ruta | Acceso | Descripción |
 | --- | --- | --- |
 | `login`, `logout` | Todos | Entrada del sitio (siempre se muestra primero) |
+| `registro` | Invitado | Crear una cuenta gratuita |
+| `cuenta` | Usuario | Mis datos, contraseña, plan Pro simulado y mis pedidos |
 | `inicio`, `nosotros` | Todos | Portada con carrusel · información del restaurante |
 | `menu` | Todos | Menú filtrable por `region` y `categoria` |
 | `ordenar` (POST) | Cliente | Registra un pedido |

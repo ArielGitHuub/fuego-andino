@@ -57,6 +57,8 @@
                 <button type="submit" class="btn primary">Entrar</button>
             </form>
 
+            <p style="margin-top:16px;text-align:center">¿No tienes cuenta? <a href="index.php?action=registro">Regístrate gratis</a></p>
+
             <div class="demo">
                 <p>Acceso rápido para la demostración</p>
                 <div class="opts">

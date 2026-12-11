@@ -353,3 +353,12 @@ table.data .muted { color: var(--ink-soft); }
     .hero h1 { font-size: 56px; }
     .wrap { padding: 0 18px; }
 }
+
+/* ---------- Mi cuenta ---------- */
+.account { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 40px; align-items: start; }
+.account .perk p { margin-bottom: 14px; }
+.locales ul.orders { grid-template-columns: 1fr; }
+.orders li { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.orders li span { display: block; }
+.orders li strong { font: 800 22px var(--font-title); color: var(--gold); }
+@media (max-width: 1000px) { .account { grid-template-columns: 1fr; } }

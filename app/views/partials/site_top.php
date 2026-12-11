@@ -34,7 +34,7 @@ $enlaces = ['inicio' => 'Inicio', 'menu' => 'Menú', 'nosotros' => 'Nosotros'];
         </nav>
         <div class="nav-user">
             <span class="plan-chip <?= $plan === 'pro' ? 'pro' : '' ?>"><?= $logueado ? ($plan === 'pro' ? 'Plan Pro' : 'Plan Free') : 'Invitado' ?></span>
-            <b><?= e($_SESSION['nombre'] ?? 'Visitante') ?></b>
+            <?php if ($logueado): ?><a href="index.php?action=cuenta" title="Mi cuenta"><b><?= e($_SESSION['nombre']) ?></b></a><?php else: ?><b>Visitante</b><?php endif; ?>
             <?php if ($logueado): ?>
                 <a href="index.php?action=logout">Salir</a>
             <?php else: ?>

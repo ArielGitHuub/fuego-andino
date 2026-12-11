@@ -47,6 +47,17 @@ class Pedido {
         return $pedidoId;
     }
 
+    // Historial de un cliente (página "Mi cuenta")
+    public function getPorUsuario($usuarioId, $limite = 10) {
+        $stmt = $this->db->prepare("SELECT p.id, p.total, p.descuento, p.estado, p.fecha, s.nombre AS sucursal,
+                (SELECT GROUP_CONCAT(d.cantidad || ' × ' || pl.nombre, ', ')
+                 FROM detalle_pedidos d JOIN platos pl ON pl.id = d.plato_id WHERE d.pedido_id = p.id) AS detalle
+            FROM pedidos p LEFT JOIN sucursales s ON s.id = p.sucursal_id
+            WHERE p.usuario_id = ? ORDER BY p.id DESC LIMIT " . (int)$limite);
+        $stmt->execute([$usuarioId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function getAll($sucursalId = null, $periodo = null) {
         $sql = "SELECT p.*, u.nombre as cliente_nombre, u.plan as cliente_plan, s.nombre as sucursal_nombre 
                 FROM pedidos p 

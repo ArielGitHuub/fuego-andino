@@ -1,0 +1,28 @@
+Issue ID,Parent ID,Issue Type,Summary,Description,Status,Priority
+1,,Epic,Cuentas y roles (Core),Inicio de sesión y niveles de acceso: invitado; usuario; usuario Pro y administrador.,Done,High
+2,,Epic,Menú por región (Core),Catálogo público de platos organizado por Costa; Sierra y Amazonía.,Done,High
+3,,Epic,Dashboard administrativo (Core),Indicadores de ventas; ganancias; demanda y clientes.,Done,High
+4,,Epic,Administración MVC,Gestión del catálogo de platos y de las sucursales.,Done,High
+5,,Epic,Calidad; documentación y despliegue,Seguridad; README; Git y publicación del sitio.,Done,Medium
+6,,Epic,Módulos futuros,Funciones del proyecto completo que no pertenecen al Core.,To Do,Low
+101,1,Story,Iniciar y cerrar sesión con roles,Como usuario quiero iniciar sesión para acceder a las funciones de mi rol.,Done,High
+102,1,Story,Registro de cuenta gratuita,Como invitado quiero registrarme para poder pedir. Criterios: usuario y correo únicos; contraseña de 8 caracteres o más; validado en el servidor.,Done,High
+103,1,Story,Gestionar mi cuenta,Como usuario quiero editar mis datos; cambiar mi contraseña y ver mis pedidos.,Done,Medium
+104,1,Story,Plan Pro con pago simulado,Como usuario quiero activar el plan Pro para tener descuento y envío gratis.,Done,Medium
+201,2,Story,Ver el menú por región y categoría,Como visitante quiero filtrar los platos por región y categoría.,Done,High
+202,2,Story,Registrar un pedido,Como cliente quiero pedir un plato en una sucursal; con total y ganancia calculados por el Core.,Done,High
+203,2,Story,Página de información del restaurante,Como visitante quiero conocer la franquicia y sus sucursales.,Done,Low
+301,3,Story,Indicadores por periodo y sucursal,Ventas; ganancia; pedidos y clientes Free y Pro (hoy; semana; mes).,Done,High
+302,3,Story,Gráficos en tiempo real,Ventas; platos más y menos pedidos; clientes y ventas por sucursal.,Done,Medium
+303,3,Story,Comparación con el periodo anterior,Variación contra ayer; la semana anterior o el mes anterior.,Done,Medium
+401,4,Story,CRUD de platos con validación en servidor,Precio; costo y descuento validados en back-end antes de grabar.,Done,High
+402,4,Story,Dropdowns dependientes,Región - provincia en platos; región - provincia - ciudad en sucursales.,Done,High
+403,4,Story,CRUD de sucursales,Alta; edición y desactivación de sucursales.,Done,Medium
+404,4,Story,Subida de fotos de platos,Validación de tamaño; tipo real y dimensiones.,Done,Low
+501,5,Task,Protección CSRF y sesiones seguras,Token en formularios y cookie HttpOnly con SameSite.,Done,Medium
+502,5,Task,README y versionado en Git,Documentación del proyecto y repositorio en GitHub.,Done,High
+503,5,Task,Despliegue en Render,Publicar el sitio con Docker.,Done,High
+504,5,Task,Entrega Progreso 2,Capturas de Jira y enlace al código.,In Progress,High
+601,6,Story,Inventario de ingredientes por sucursal,Gestionar el stock de ingredientes de cada local.,To Do,Low
+602,6,Story,Personal y traslados entre sucursales,Registrar trabajadores y su historial de traslados.,To Do,Low
+603,6,Story,Persistencia de datos en producción,La base en Render es temporal; usar un disco persistente o un servidor de base de datos.,To Do,Medium
