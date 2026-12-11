@@ -117,6 +117,20 @@ a  = ȳ − b·x̄                               intercepto
 R² = 1 − Σ(y − ŷ)² / Σ(y − ȳ)²              confiabilidad de la recta (0 a 1)
 ```
 
+### Dónde se aplica cada cálculo
+
+| Cálculo | Dónde se ve | Código | Tablas |
+| --- | --- | --- | --- |
+| Total del pedido (subtotal − descuento Pro + envío) | Al pedir en *Menú*; historial en *Mi cuenta* | `Pedido::create()` | `pedidos`, `detalle_pedidos`, `platos` |
+| Ganancia por pedido | *Dashboard* → Últimos pedidos | `Pedido::create()` | `pedidos` |
+| Ventas, ganancia y margen % del período | *Dashboard* → indicadores | `Dashboard::getIndicadores()` | `pedidos` |
+| Variación % contra el período anterior | *Dashboard* → indicadores | `Dashboard::variacion()` | `pedidos` |
+| Platos más y menos pedidos | *Dashboard* → gráficos y detalle por plato | `Dashboard::getPlatosRanking()` | `platos`, `detalle_pedidos`, `pedidos` |
+| Ingeniería de menú | *Análisis* → cuadrantes y tabla | `Analitica::ingenieriaMenu()` | `platos`, `detalle_pedidos`, `pedidos` |
+| Índice de diversidad de Shannon (logarítmico) | *Análisis* → Diversidad de ventas | `Analitica::diversidad()` | usa el resultado de la ingeniería de menú |
+| Proyección de ventas (regresión lineal y R²) | *Análisis* → Proyección a 7 días | `Analitica::proyeccion()` | `pedidos` |
+| Reglas de precio, costo y descuento (validación) | *Catálogo de platos* al guardar | `PlatoController::validar()` | `platos` |
+
 ---
 
 ## 4. Arquitectura
