@@ -15,7 +15,8 @@ class AnaliticaController {
     public function index() {
         $sucursalId = (int)($_GET['sucursal_id'] ?? 0); // 0 = todas
         $menu = $this->analitica->ingenieriaMenu($sucursalId);
-        $proyeccion = $this->analitica->proyeccion($sucursalId);
+        $diversidad = $this->analitica->diversidad($menu['platos']);
+        $proyeccion =$this->analitica->proyeccion($sucursalId);
         $sucursales = $this->sucursalModel->getAll();
         require 'app/views/analisis.php';
     }

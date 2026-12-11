@@ -92,6 +92,23 @@ require 'app/views/partials/admin_top.php';
     <?php endif; ?>
 </section>
 
+<?php if ($menu['platos']): ?>
+<section class="card">
+    <div class="card-head">
+        <div>
+            <h2>Diversidad de ventas (índice de Shannon)</h2>
+            <p>H = − Σ p · ln(p), donde p es la proporción de unidades de cada plato. Equilibrio = H / ln(n).</p>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="kpis">
+            <div class="kpi"><div class="label">Índice H</div><div class="value"><?= number_format($diversidad['h'], 2) ?></div><div class="note">máximo posible: <?= number_format($diversidad['maximo'], 2) ?></div></div>
+            <div class="kpi"><div class="label">Equilibrio</div><div class="value"><?= number_format($diversidad['equilibrio'] * 100, 0) ?>%</div><div class="note"><?= $diversidad['equilibrio'] >= 0.8 ? 'ventas bien repartidas' : ($diversidad['equilibrio'] >= 0.5 ? 'algunos platos concentran las ventas' : 'dependes de muy pocos platos') ?></div></div>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <?php if ($proyeccion['media'] > 0): ?>
 <script src="assets/js/chart.umd.min.js"></script>
 <script>

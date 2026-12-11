@@ -68,6 +68,23 @@ class Analitica {
     }
 
     /**
+     * Índice de diversidad de Shannon: ¿las ventas se reparten entre muchos platos o dependen de pocos?
+     *   H = − Σ p_i · ln(p_i)     p_i = popularidad del plato (unidades_i / unidades totales)
+     *   E = H / ln(n)             equilibrio entre 0 y 1 (n = número de platos activos)
+     * Recibe los platos que devuelve ingenieriaMenu().
+     */
+    public function diversidad(array $platos): array {
+        $h = 0.0;
+        foreach ($platos as $p) {
+            if ($p['popularidad'] > 0) { // ln(0) no existe: un plato sin ventas aporta 0
+                $h -= $p['popularidad'] * log($p['popularidad']);
+            }
+        }
+        $n = count($platos);
+        return ['h' => $h, 'maximo' => $n > 1 ? log($n) : 0, 'equilibrio' => $n > 1 ? $h / log($n) : 0];
+    }
+
+    /**
      * Proyección de ventas por mínimos cuadrados sobre los últimos $historia días completos (sin contar hoy).
      *   b  = (n·Σxy − Σx·Σy) / (n·Σx² − (Σx)²)      pendiente: cuánto sube o baja la venta cada día
      *   a  = ȳ − b·x̄                               intercepto

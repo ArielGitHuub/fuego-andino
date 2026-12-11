@@ -102,6 +102,12 @@ Estrella = popular y rentable      Caballo de batalla = popular, poco rentable
 Enigma   = rentable, poco popular  Perro              = ni popular ni rentable
 ```
 
+**Diversidad de ventas** (índice de Shannon, últimos 30 días): mide si las ventas se reparten entre los platos o dependen de pocos.
+
+```text
+H = − Σ pᵢ · ln(pᵢ)      pᵢ = unidades del plato i / unidades totales
+E = H / ln(n)            equilibrio de 0 a 1 (n = platos activos)```
+
 **Proyección de ventas a 7 días**: regresión lineal por mínimos cuadrados sobre los últimos 14 días completos.
 
 ```text

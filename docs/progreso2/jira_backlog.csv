@@ -28,3 +28,4 @@ Issue ID,Parent ID,Issue Type,Summary,Description,Status,Priority
 603,6,Story,Persistencia de datos en producción,La base en Render es temporal; usar un disco persistente o un servidor de base de datos.,To Do,Medium
 304,3,Story,Ingeniería de menú,Clasificar platos en estrella; caballo de batalla; enigma y perro según popularidad y margen.,Done,High
 305,3,Story,Proyección de ventas,Regresión lineal sobre 14 días para estimar los próximos 7 con su R2.,Done,Medium
+306,3,Story,Índice de diversidad de Shannon,Medir con logaritmos si las ventas se reparten entre los platos.,Done,Medium
