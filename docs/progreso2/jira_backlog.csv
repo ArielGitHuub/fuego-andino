@@ -26,3 +26,5 @@ Issue ID,Parent ID,Issue Type,Summary,Description,Status,Priority
 601,6,Story,Inventario de ingredientes por sucursal,Gestionar el stock de ingredientes de cada local.,To Do,Low
 602,6,Story,Personal y traslados entre sucursales,Registrar trabajadores y su historial de traslados.,To Do,Low
 603,6,Story,Persistencia de datos en producción,La base en Render es temporal; usar un disco persistente o un servidor de base de datos.,To Do,Medium
+304,3,Story,Ingeniería de menú,Clasificar platos en estrella; caballo de batalla; enigma y perro según popularidad y margen.,Done,High
+305,3,Story,Proyección de ventas,Regresión lineal sobre 14 días para estimar los próximos 7 con su R2.,Done,Medium

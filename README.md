@@ -47,6 +47,7 @@
 **Sitio público:** portada con carrusel de platos destacados, menú con mosaico de regiones y categorías, y fotos reales de cada plato. Es responsive (móvil, tablet y escritorio).
 
 **Panel de administración:**
+- Análisis: ingeniería de menú y proyección de ventas con regresión lineal.
 - CRUD de platos con foto, región → provincia en cascada, categoría, precio, costo y descuento Pro.
 - CRUD de sucursales con ubicación en cascada región → provincia → ciudad.
 - Dashboard que se actualiza solo cada 4 segundos: ventas, ganancia, pedidos, clientes Free/Pro, platos más y menos pedidos, ventas por sucursal y comparación con el período anterior.
@@ -86,6 +87,29 @@ Platos más/menos pedidos = unidades vendidas por plato (sin contar pedidos canc
 ```
 
 Los precios y costos siempre se leen de la base de datos al registrar un pedido; nunca vienen del formulario.
+
+### Cálculos de análisis (`Analitica.php`, página *Análisis*)
+
+**Ingeniería de menú** (método de Kasavana y Smith, últimos 30 días): clasifica cada plato por popularidad y margen.
+
+```text
+popularidad     = unidades del plato / unidades totales
+umbral          = 70% × (1 / número de platos activos)
+margen          = precio − costo
+margen promedio = Σ (margen × unidades) / Σ unidades          (ponderado por ventas)
+
+Estrella = popular y rentable      Caballo de batalla = popular, poco rentable
+Enigma   = rentable, poco popular  Perro              = ni popular ni rentable
+```
+
+**Proyección de ventas a 7 días**: regresión lineal por mínimos cuadrados sobre los últimos 14 días completos.
+
+```text
+b  = (n·Σxy − Σx·Σy) / (n·Σx² − (Σx)²)      pendiente (tendencia diaria)
+a  = ȳ − b·x̄                               intercepto
+ŷ  = a + b·x                                venta proyectada del día x
+R² = 1 − Σ(y − ŷ)² / Σ(y − ȳ)²              confiabilidad de la recta (0 a 1)
+```
 
 ---
 
@@ -175,6 +199,7 @@ Todas se acceden como `index.php?action=<ruta>`.
 | `menu` | Todos | Menú filtrable por `region` y `categoria` |
 | `ordenar` (POST) | Cliente | Registra un pedido |
 | `dashboard`, `dashboard_data` | Admin | Panel y JSON para el refresco en tiempo real |
+| `analisis` | Admin | Ingeniería de menú y proyección de ventas |
 | `platos`, `provincias` | Admin | CRUD de platos · JSON de provincias por región |
 | `sucursales`, `ciudades` | Admin | CRUD de sucursales · JSON de ciudades por provincia |
 

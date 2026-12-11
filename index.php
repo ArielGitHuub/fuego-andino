@@ -2,6 +2,7 @@
 /**
  * Front controller: todas las peticiones entran por aquí y se despachan a un controlador.
  */
+date_default_timezone_set('America/Guayaquil'); // igual que la hora local de SQLite (ver Dockerfile)
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
@@ -32,6 +33,7 @@ const RUTAS = [
     'ordenar'        => ['MenuController', 'ordenar'],
     'dashboard'      => ['DashboardController', 'index'],
     'dashboard_data' => ['DashboardController', 'data'],
+    'analisis'       => ['AnaliticaController', 'index'],
     'platos'         => ['PlatoController', 'index'],
     'provincias'     => ['PlatoController', 'provincias'],
     'sucursales'     => ['SucursalController', 'index'],

@@ -362,3 +362,14 @@ table.data .muted { color: var(--ink-soft); }
 .orders li span { display: block; }
 .orders li strong { font: 800 22px var(--font-title); color: var(--gold); }
 @media (max-width: 1000px) { .account { grid-template-columns: 1fr; } }
+
+/* ---------- Ingeniería de menú ---------- */
+.quadrants { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.quadrant { border: 1px solid var(--line); border-left: 5px solid var(--ink-soft); border-radius: 10px; padding: 14px 16px; font-size: 13px; }
+.quadrant h3 { font-size: 17px; display: flex; justify-content: space-between; }
+.quadrant p { color: var(--ink-soft); margin: 4px 0 8px; font-size: 12px; }
+.quadrant.estrella { border-left-color: var(--ok); }
+.quadrant.caballo { border-left-color: var(--sierra); }
+.quadrant.enigma { border-left-color: var(--costa); }
+.quadrant.perro { border-left-color: var(--bad); }
+@media (max-width: 620px) { .quadrants { grid-template-columns: 1fr; } }

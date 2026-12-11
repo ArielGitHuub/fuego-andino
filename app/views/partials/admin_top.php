@@ -2,6 +2,7 @@
 // Layout del panel de administración. Variables esperadas: $pageTitle, $active
 $nav = [
     'dashboard' => ['Dashboard', 'index.php?action=dashboard'],
+    'analisis'  => ['Análisis', 'index.php?action=analisis'],
     'platos'    => ['Catálogo de platos', 'index.php?action=platos'],
     'sucursales' => ['Sucursales', 'index.php?action=sucursales'],
 ];
